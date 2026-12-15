@@ -1,0 +1,7 @@
+{
+  "name": "llm-cost-optimizer",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "vitest run", "typecheck": "tsc --noEmit", "lint": "tsc --noEmit" },
+  "devDependencies": { "typescript": "5.6.3", "vitest": "2.1.8" }
+}
