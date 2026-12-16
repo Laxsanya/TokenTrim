@@ -4,6 +4,7 @@ import { MODELS } from "../data/pricing";
 import { analyse } from "../engine/engine";
 import type { IntakeLine } from "../intake/schema";
 import IntakeBox from "./IntakeBox";
+import Results from "./Results";
 import type { Quality, TaskType, WorkloadLine } from "../engine/types";
 
 const KEY = "tokentrim:lines:v1";
@@ -61,22 +62,7 @@ export default function Page() {
         </section>
       ))}
       <p><button className="ghost" onClick={() => setLines((ls) => [...ls, blank()])}>+ Add line</button>{" "}<button disabled={!valid} onClick={() => setShow(true)}>Calculate savings</button></p>
-      {report && (
-        <section aria-live="polite">
-          <div className="grid">
-            <div className="card"><div>Current / month</div><div className="big">{usd(report.currentMonthly)}</div></div>
-            <div className="card"><div>Optimised / month</div><div className="big">{usd(report.optimisedMonthly)}</div></div>
-            <div className="card"><div>Annual savings</div><div className="big">{usd(report.annualSavings)}</div></div>
-          </div>
-          {report.verdict === "efficient" && <p>Your setup already looks efficient — we won&apos;t invent savings.</p>}
-          {report.lines.map((r) => (
-            <div className="card" key={r.lineId}>
-              <strong>{r.targetModelId}</strong> — {usd(r.currentMonthly)} → {usd(r.optimisedMonthly)} / month
-              <div>{r.reason}</div>
-            </div>
-          ))}
-        </section>
-      )}
+      {report && <Results report={report} lines={lines} />}
     </main>
   );
 }

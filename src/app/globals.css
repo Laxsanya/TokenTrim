@@ -11,3 +11,9 @@ button.ghost { background: transparent; border: 1px solid #3a4152; }
 .warn { background: #3a2a10; border-color: #7a5a1a; }
 :focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
 textarea { padding: 8px; border-radius: 8px; border: 1px solid #3a4152; background: #0f1115; color: #eef1f5; font: inherit; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #2a2f3a; vertical-align: top; }
+caption { text-align: left; color: #b8c0cc; padding-bottom: 6px; }
+.muted { color: #9aa4b2; font-size: .85rem; }
+.cta { border-color: #4f8cff; }
+button:disabled { opacity: .6; cursor: not-allowed; }
