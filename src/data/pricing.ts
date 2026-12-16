@@ -5,7 +5,7 @@ const all = (n: Tier): Record<TaskType, Tier> => ({ chat: n, classification: n, 
 /**
  * Every number below must match PRICING_SOURCES.md (official URL + date checked).
  * Tier placements are explained in MODEL_TIERS.md.
- * Providers still to add: OpenAI, Google, Mistral, DeepSeek, Llama on Groq/Together.
+ * Providers still to add: Google, Mistral, DeepSeek, Llama on Groq/Together.
  */
 export const MODELS: ModelPrice[] = [
   // ---- Anthropic (checked 2026-12-16) ----
@@ -16,4 +16,11 @@ export const MODELS: ModelPrice[] = [
   // Haiku 5.5 prices are for prompts up to 100,000 tokens; longer prompts cost 5x (not modelled).
   { id: "claude-haiku-5-5", provider: "Anthropic", input: 0.1, output: 0.5, cachedInput: 0.01, batchFactor: 0.5,
     tiers: { ...all(1), classification: 2 } },
+
+  // ---- OpenAI (checked 2026-12-16; short-context rates, up to 272,000 input tokens) ----
+  { id: "gpt-6.3-astra", provider: "OpenAI", input: 8, output: 40, cachedInput: 0.4, batchFactor: 0.5, tiers: all(3) },
+  { id: "gpt-6.2-sol", provider: "OpenAI", input: 2, output: 10, cachedInput: 0.1, batchFactor: 0.5, tiers: all(2) },
+  { id: "gpt-6.1-terra", provider: "OpenAI", input: 1, output: 5, cachedInput: 0.05, batchFactor: 0.5,
+    tiers: { ...all(1), classification: 2 } },
+  { id: "gpt-6-luna", provider: "OpenAI", input: 0.1, output: 0.5, cachedInput: 0.01, batchFactor: 0.5, tiers: all(1) },
 ];

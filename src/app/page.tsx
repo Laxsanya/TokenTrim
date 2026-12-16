@@ -20,7 +20,8 @@ export default function Page() {
   const [show, setShow] = useState(false);
 
   useEffect(() => { // restore saved form (must survive reloads)
-    try { const p = JSON.parse(localStorage.getItem(KEY) ?? "null"); setLines(Array.isArray(p) && p.length ? p : [blank()]); }
+    try { const p = JSON.parse(localStorage.getItem(KEY) ?? "null"); const fix = (ls: WorkloadLine[]) => ls.map((l) => (MODELS.some((m) => m.id === l.modelId) ? l : { ...l, modelId: MODELS[0]?.id ?? "" }));
+      setLines(Array.isArray(p) && p.length ? fix(p) : [blank()]); }
     catch { setLines([blank()]); }
     setReady(true);
   }, []);

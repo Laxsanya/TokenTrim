@@ -16,5 +16,17 @@ Source: provider descriptions on https://platform.claude.com/docs/en/about-claud
 - Mapping provider marketing text to tiers is a judgment call; it is not a benchmark result. TODO(you): add at least one public benchmark or leaderboard link per placement and adjust tiers where the data disagrees.
 - Treating Opus 5.5 as tier 2 outside code and agentic work is conservative; benchmarks may justify tier 3.
 
-## OpenAI, Google, Mistral, DeepSeek, Groq/Together
+## OpenAI
+Source: price positioning in OpenAI's own lineup, https://developers.openai.com/api/docs/pricing (checked 2026-12-16). The pricing page does not describe model quality, so these are **judgment calls** until backed by a benchmark.
+
+| Model | Placement |
+|---|---|
+| gpt-6.3-astra | Tier 3 on all tasks (OpenAI's most expensive general model) |
+| gpt-6.2-sol | Tier 2 on all tasks |
+| gpt-6.1-terra | Tier 2 on classification; tier 1 elsewhere |
+| gpt-6-luna | Tier 1 on all tasks (conservative: not trusted for "good enough" without evidence) |
+
+TODO(you): link OpenAI model pages or a public leaderboard for each placement and change tiers if the evidence disagrees.
+
+## Google, Mistral, DeepSeek, Groq/Together
 TODO
