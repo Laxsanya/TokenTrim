@@ -28,5 +28,17 @@ Source: price positioning in OpenAI's own lineup, https://developers.openai.com/
 
 TODO(you): link OpenAI model pages or a public leaderboard for each placement and change tiers if the evidence disagrees.
 
-## Google, Mistral, DeepSeek, Groq/Together
+## Google
+Source: Google's own model descriptions on https://aistudio.google.com/docs/pricing (checked 2026-12-16)
+
+| Model | Google's description | Placement |
+|---|---|---|
+| gemini-4-carbon | "Our most capable reasoning model" | Tier 3 on all tasks |
+| gemini-4-neon | "Brings frontier-level intelligence with fast end-to-end task completion" | Tier 3 on all tasks (judgment: Google calls it frontier-level) |
+| gemini-4-hydrogen | "Speed and efficiency for everyday coding and agentic workflows" | Tier 2 on all tasks |
+| gemini-3.5-flash-lite | "A cost-efficient model, optimized for high-volume agentic tasks, translation, and simple data processing" | Tier 2 on classification; tier 1 elsewhere |
+
+TODO(you): back these with a public benchmark or leaderboard, especially treating Neon as tier 3.
+
+## Mistral, DeepSeek, Groq/Together
 TODO

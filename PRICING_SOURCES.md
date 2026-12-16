@@ -27,7 +27,14 @@ Source page (all lines below): https://developers.openai.com/api/docs/pricing �
 - Long-context requests (above 272,000 input tokens) cost more and are not modelled. The page also notes some promotional prices on other models.
 
 ## Google (Gemini)
-TODO
+Official page: https://ai.google.dev/gemini-api/docs/pricing (blocks automated access). Read via Google's own copy of the same Gemini API pricing doc: https://aistudio.google.com/docs/pricing — checked 2026-12-16. Paid tier, Standard processing, per 1M tokens.
+- gemini-4-carbon: input $4.00 / output $20.00, context caching $0.20 (implicit only) — checked 2026-12-16
+- gemini-4-neon: input $3.00 / output $15.00, context caching $0.15 — checked 2026-12-16
+- gemini-4-hydrogen: input $1.50 / output $7.50, context caching $0.075 — checked 2026-12-16
+- gemini-3.5-flash-lite: input $0.30 / output $2.50, context caching $0.03 — checked 2026-12-16
+- Batch: half of Standard on all four (e.g. gemini-4-carbon batch $2.00 / $10.00) — same URL — checked 2026-12-16
+- Google notes that from January 12, 2027 cache writes on Gemini 4 models cost 1.25x base input. Not modelled.
+- Deliberately excluded: gemini-3.8-flash and gemini-3.6-flash, whose listed prices are promotional and double on January 1, 2027.
 
 ## Mistral
 TODO

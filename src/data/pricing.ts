@@ -5,7 +5,7 @@ const all = (n: Tier): Record<TaskType, Tier> => ({ chat: n, classification: n, 
 /**
  * Every number below must match PRICING_SOURCES.md (official URL + date checked).
  * Tier placements are explained in MODEL_TIERS.md.
- * Providers still to add: Google, Mistral, DeepSeek, Llama on Groq/Together.
+ * Providers still to add: Mistral, DeepSeek, Llama on Groq/Together.
  */
 export const MODELS: ModelPrice[] = [
   // ---- Anthropic (checked 2026-12-16) ----
@@ -23,4 +23,11 @@ export const MODELS: ModelPrice[] = [
   { id: "gpt-6.1-terra", provider: "OpenAI", input: 1, output: 5, cachedInput: 0.05, batchFactor: 0.5,
     tiers: { ...all(1), classification: 2 } },
   { id: "gpt-6-luna", provider: "OpenAI", input: 0.1, output: 0.5, cachedInput: 0.01, batchFactor: 0.5, tiers: all(1) },
+
+  // ---- Google Gemini (checked 2026-12-16; Standard tier, paid; implicit caching only on Gemini 4) ----
+  { id: "gemini-4-carbon", provider: "Google", input: 4, output: 20, cachedInput: 0.2, batchFactor: 0.5, tiers: all(3) },
+  { id: "gemini-4-neon", provider: "Google", input: 3, output: 15, cachedInput: 0.15, batchFactor: 0.5, tiers: all(3) },
+  { id: "gemini-4-hydrogen", provider: "Google", input: 1.5, output: 7.5, cachedInput: 0.075, batchFactor: 0.5, tiers: all(2) },
+  { id: "gemini-3.5-flash-lite", provider: "Google", input: 0.3, output: 2.5, cachedInput: 0.03, batchFactor: 0.5,
+    tiers: { ...all(1), classification: 2 } },
 ];
