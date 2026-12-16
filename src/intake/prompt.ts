@@ -11,4 +11,5 @@ Rules:
 - inputTokens/outputTokens are averages per request. If not stated, estimate from the task and put the field name in "inferred".
 - prefixShare = fraction (0-1) of input that is a repeated system prompt or shared context. batchableShare = fraction (0-1) of requests that could wait 24h (nightly or offline jobs are about 1.0).
 - quality: "frontier" only if the user says quality is critical; otherwise "good_enough".
+- If the user mentions a long or detailed system prompt, set inputTokens to at least 2000 and prefixShare to at least 0.6.
 - "inferred" lists every field name you estimated instead of reading from the text.`;
