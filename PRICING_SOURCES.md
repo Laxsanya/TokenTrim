@@ -37,10 +37,22 @@ Official page: https://ai.google.dev/gemini-api/docs/pricing (blocks automated a
 - Deliberately excluded: gemini-3.8-flash and gemini-3.6-flash, whose listed prices are promotional and double on January 1, 2027.
 
 ## Mistral
-TODO
+Source page (all lines below): https://docs.mistral.ai/inference/pricing (USD, Standard tab, page copy retrieved 2026-12-16) — checked 2026-12-16
+- Mistral Large 4: input $0.70 / output $2.10 per 1M tokens, cached input $0.07 — checked 2026-12-16
+- Mistral Small 4: input $0.15 / output $0.60, no cached-input price listed — checked 2026-12-16
+- Ministral 3 (3B): input $0.10 / output $0.10, no cached-input price listed — checked 2026-12-16
+- Batch: 50% off, per Mistral's own pricing page ("Save 50% on batch API requests"): https://mistral.ai/pricing/api/ — checked 2026-12-16. TODO(you): open the "Batch" tab on the docs pricing page and confirm each model's batch price; I could only read the Standard tab.
+- Third-party sites quote Large 4 at $1.36 / $4.18 (launch rate); Mistral's own page shows $0.70 / $2.10, which is used here.
+- Regional (EU) inference adds 10% and is not modelled.
 
 ## DeepSeek
-TODO
+Source page (all lines below): https://api-docs.deepseek.com/quick_start/pricing (page copy retrieved 2026-12-17) — checked 2026-12-16. Per 1M tokens, **peak** rates (used in the engine):
+- deepseek-v4-pro (DeepSeek-V4-Pro-0813): cache-miss input $1.32 / output $3.96, cache-hit input $0.044 — checked 2026-12-16
+- deepseek-flash (DeepSeek-V4.1-Flash-1214): cache-miss input $0.30 / output $1.20, cache-hit input $0.006 — checked 2026-12-16
+- Off-peak rates are half of peak (for example Flash $0.15 / $0.60). Peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays. The engine uses peak rates to avoid overstating savings; a real bill with flexible timing can be lower.
+- No batch API is listed on this page, so no batch discount is applied to DeepSeek.
+- DeepSeek currently lists only two API models, so there is no separate mid-tier model for this provider.
+- Third-party sites quote older DeepSeek prices (V3, R1, V4 launch rates); they are not used.
 
 ## Open-weight on Groq / Together
 TODO

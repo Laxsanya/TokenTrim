@@ -40,5 +40,26 @@ Source: Google's own model descriptions on https://aistudio.google.com/docs/pric
 
 TODO(you): back these with a public benchmark or leaderboard, especially treating Neon as tier 3.
 
-## Mistral, DeepSeek, Groq/Together
+## Mistral
+Source: Mistral's own guidance on https://mistral.ai/pricing/ (Italian page): Mistral Large for most tasks ("best overall performance"), Mistral Medium 3.5 for coding, Mistral Small for cost-sensitive projects (checked 2026-12-16).
+
+| Model | Placement |
+|---|---|
+| mistral-large-4 | Tier 3 on chat, classification, summarisation, RAG; tier 2 on code and agentic (Mistral points to Medium 3.5 for code; no evidence either way for agentic) |
+| mistral-small-4 | Tier 2 on classification; tier 1 elsewhere (conservative judgment) |
+| ministral-3-3b | Tier 1 on all tasks |
+
+TODO(you): Mistral's guidance compares its own models only. Add a public benchmark or leaderboard before relying on "Large 4 = frontier".
+
+## DeepSeek
+DeepSeek's pricing page (https://api-docs.deepseek.com/quick_start/pricing, checked 2026-12-16) gives prices and features but **makes no claim about answer quality**, so both placements are judgment calls.
+
+| Model | Placement |
+|---|---|
+| deepseek-v4-pro | Tier 2 on all tasks (conservative: no official quality claim, so it is not offered for "must stay frontier") |
+| deepseek-flash | Tier 2 on classification; tier 1 elsewhere |
+
+TODO(you): add a public benchmark or leaderboard link. If it supports tier 3 for V4 Pro on some tasks, raise it there with the link.
+
+## Groq/Together
 TODO

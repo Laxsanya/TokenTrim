@@ -5,7 +5,7 @@ const all = (n: Tier): Record<TaskType, Tier> => ({ chat: n, classification: n, 
 /**
  * Every number below must match PRICING_SOURCES.md (official URL + date checked).
  * Tier placements are explained in MODEL_TIERS.md.
- * Providers still to add: Mistral, DeepSeek, Llama on Groq/Together.
+ * Providers still to add: Llama on Groq/Together.
  */
 export const MODELS: ModelPrice[] = [
   // ---- Anthropic (checked 2026-12-16) ----
@@ -29,5 +29,17 @@ export const MODELS: ModelPrice[] = [
   { id: "gemini-4-neon", provider: "Google", input: 3, output: 15, cachedInput: 0.15, batchFactor: 0.5, tiers: all(3) },
   { id: "gemini-4-hydrogen", provider: "Google", input: 1.5, output: 7.5, cachedInput: 0.075, batchFactor: 0.5, tiers: all(2) },
   { id: "gemini-3.5-flash-lite", provider: "Google", input: 0.3, output: 2.5, cachedInput: 0.03, batchFactor: 0.5,
+    tiers: { ...all(1), classification: 2 } },
+
+  // ---- Mistral (checked 2026-12-16; Standard, USD. Small 4 and Ministral have no cached-input price) ----
+  { id: "mistral-large-4", provider: "Mistral", input: 0.7, output: 2.1, cachedInput: 0.07, batchFactor: 0.5,
+    tiers: { ...all(3), code: 2, agentic: 2 } },
+  { id: "mistral-small-4", provider: "Mistral", input: 0.15, output: 0.6, batchFactor: 0.5,
+    tiers: { ...all(1), classification: 2 } },
+  { id: "ministral-3-3b", provider: "Mistral", input: 0.1, output: 0.1, batchFactor: 0.5, tiers: all(1) },
+
+  // ---- DeepSeek (checked 2026-12-16). PEAK rates used (off-peak is half); no batch API listed; automatic caching ----
+  { id: "deepseek-v4-pro", provider: "DeepSeek", input: 1.32, output: 3.96, cachedInput: 0.044, tiers: all(2) },
+  { id: "deepseek-flash", provider: "DeepSeek", input: 0.3, output: 1.2, cachedInput: 0.006,
     tiers: { ...all(1), classification: 2 } },
 ];
