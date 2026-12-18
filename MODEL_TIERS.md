@@ -61,5 +61,12 @@ DeepSeek's pricing page (https://api-docs.deepseek.com/quick_start/pricing, chec
 
 TODO(you): add a public benchmark or leaderboard link. If it supports tier 3 for V4 Pro on some tasks, raise it there with the link.
 
-## Groq/Together
-TODO
+## Open-weight on Groq
+Source: Groq's model page (https://console.groq.com/docs/models, checked 2026-12-16) describes GPT-OSS 120B as OpenAI's flagship open-weight model; it makes no claim about answer quality compared with proprietary models, so placements are judgment calls.
+
+| Model | Placement |
+|---|---|
+| gpt-oss-120b | Tier 2 on all tasks (conservative; not offered for "must stay frontier") |
+| gpt-oss-20b | Tier 2 on classification; tier 1 elsewhere |
+
+TODO(you): add a public benchmark or leaderboard link for both, and raise or lower tiers if the evidence says so.

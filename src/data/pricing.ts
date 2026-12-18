@@ -5,7 +5,7 @@ const all = (n: Tier): Record<TaskType, Tier> => ({ chat: n, classification: n, 
 /**
  * Every number below must match PRICING_SOURCES.md (official URL + date checked).
  * Tier placements are explained in MODEL_TIERS.md.
- * Providers still to add: Llama on Groq/Together.
+ * All six required providers are now included.
  */
 export const MODELS: ModelPrice[] = [
   // ---- Anthropic (checked 2026-12-16) ----
@@ -41,5 +41,11 @@ export const MODELS: ModelPrice[] = [
   // ---- DeepSeek (checked 2026-12-16). PEAK rates used (off-peak is half); no batch API listed; automatic caching ----
   { id: "deepseek-v4-pro", provider: "DeepSeek", input: 1.32, output: 3.96, cachedInput: 0.044, tiers: all(2) },
   { id: "deepseek-flash", provider: "DeepSeek", input: 0.3, output: 1.2, cachedInput: 0.006,
+    tiers: { ...all(1), classification: 2 } },
+
+  // ---- Open-weight models served by Groq (checked 2026-12-16). Llama is "Contact Sales" only on Groq, so GPT-OSS is used.
+  // 50% off cached input; GPT-OSS is not on Groq's Batch API model list, so no batch discount. ----
+  { id: "gpt-oss-120b", provider: "Groq (open-weight)", input: 0.33, output: 0.71, cachedInput: 0.165, tiers: all(2) },
+  { id: "gpt-oss-20b", provider: "Groq (open-weight)", input: 0.17, output: 0.36, cachedInput: 0.085,
     tiers: { ...all(1), classification: 2 } },
 ];
