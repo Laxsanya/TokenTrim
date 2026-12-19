@@ -1,14 +1,14 @@
 import type { WorkloadLine } from "../engine/types";
 
 // Talks to Supabase's REST API with the server-only service-role key. No extra dependency needed.
-const cfg = () => {
+export const cfg = () => {
   const url = process.env.SUPABASE_URL; const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return null;
   try { return { url: new URL(url.trim()).origin, key: key.trim() }; } // keep only https://xxx.supabase.co, drop any extra path
   catch { return null; }
 };
 // Legacy service_role keys are JWTs (start with "eyJ") and go in both headers; new sb_secret_ keys go in apikey only.
-const hdr = (key: string): Record<string, string> => ({ apikey: key, ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}), "content-type": "application/json" });
+export const hdr = (key: string): Record<string, string> => ({ apikey: key, ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}), "content-type": "application/json" });
 const ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789"; // 32 chars, no look-alikes
 export const ID_RE = /^[a-z2-9]{10}$/;
 

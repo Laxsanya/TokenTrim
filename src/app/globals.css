@@ -17,3 +17,5 @@ caption { text-align: left; color: #b8c0cc; padding-bottom: 6px; }
 .muted { color: #9aa4b2; font-size: .85rem; }
 .cta { border-color: #4f8cff; }
 button:disabled { opacity: .6; cursor: not-allowed; }
+.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #4f8cff; color: #fff; text-decoration: none; }
+a { color: #8fb6ff; }

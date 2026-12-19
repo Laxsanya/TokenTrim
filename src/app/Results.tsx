@@ -34,13 +34,13 @@ export default function Results({ report, lines }: { report: Report; lines: Work
       {report.verdict === "meterline" && (
         <div className="card cta">
           <strong>You could save {usd(report.monthlySavings)} a month.</strong> Meterline sells committed API capacity at a discount and routes each request to the cheapest model that can handle it, which captures more of this automatically.
-          <p><button type="button" disabled title="Wired up with lead capture">Talk to Meterline (coming soon)</button></p>
+          {process.env.NEXT_PUBLIC_BOOKING_URL ? <p><a className="btn" href={process.env.NEXT_PUBLIC_BOOKING_URL}>Talk to Meterline</a></p> : <p className="muted">Save your report below and Meterline can follow up.</p>}
         </div>
       )}
       {report.verdict === "efficient" && (
         <div className="card">
-          <strong>Your setup already looks efficient.</strong> We won&apos;t invent savings. Prices change often, so you can be told when they drop for your stack.
-          <p><button type="button" disabled title="Wired up with lead capture">Tell me when prices drop (coming soon)</button></p>
+          <strong>Your setup already looks efficient.</strong> We won&apos;t invent savings. Prices change often, so you can sign up below to be told when they drop for your stack.
+          
         </div>
       )}
 
