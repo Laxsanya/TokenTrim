@@ -5,6 +5,7 @@ import { analyse } from "../engine/engine";
 import type { IntakeLine } from "../intake/schema";
 import IntakeBox from "./IntakeBox";
 import Results from "./Results";
+import ShareBox from "./ShareBox";
 import type { Quality, TaskType, WorkloadLine } from "../engine/types";
 
 const KEY = "tokentrim:lines:v1";
@@ -63,7 +64,7 @@ export default function Page() {
         </section>
       ))}
       <p><button className="ghost" onClick={() => setLines((ls) => [...ls, blank()])}>+ Add line</button>{" "}<button disabled={!valid} onClick={() => setShow(true)}>Calculate savings</button></p>
-      {report && <Results report={report} lines={lines} />}
+      {report && (<><Results report={report} lines={lines} /><ShareBox lines={lines} /></>)}
     </main>
   );
 }
