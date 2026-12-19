@@ -1,22 +1,39 @@
 # TokenTrim
 
-TokenTrim is a free web app that turns a description of an LLM workload into a sourced cost breakdown and a list of cheaper options. It is for engineers and founders who want to cut their API bill, and it also generates leads for Meterline (fictional).
+TokenTrim is a free web app that turns a plain-English description of an LLM workload into a sourced cost breakdown, cheaper model options and a shareable report. It is for engineers and founders who want to cut their API bill, and it doubles as a lead-generation tool for Meterline (a fictional company created for this assignment).
 
-**Live demo:** TODO  ·  **Demo video:** TODO  ·  **Screenshots:** TODO (add 3+)
+**Live demo:** https://token-trim-omega.vercel.app/
+**Demo video:** TODO(you): record a 2–3 minute screen recording and paste the link here.
+**Screenshots:** TODO(you): add 3 or more images (form, results with the lever chart, shared report page, Lighthouse scores).
+
+Lighthouse (mobile, PageSpeed Insights, 2026-12-19): Performance 100, Accessibility 96, Best Practices 100, SEO 100.
 
 ## Quick start
 ```
 npm install
 npm test
-npm run dev
+npm run dev        # http://localhost:3000
 ```
-Environment variables go in `.env.local` (see `.env.example`): `LLM_PROVIDER`, `LLM_API_KEY`, `INTAKE_MODEL`, `DAILY_CAP_USD`, `INTAKE_COST_PER_CALL_USD`. Without them the AI intake is off and the manual form still works. Deploy: push to GitHub and import the repo into Vercel with the same variables.
+Copy `.env.example` to `.env.local` and fill it in. Without these variables the app still works: AI intake is off, and sharing and email are disabled.
+
+| Variable | Purpose |
+|---|---|
+| `LLM_PROVIDER`, `LLM_API_KEY`, `INTAKE_MODEL` | LLM for plain-English intake (Groq by default) |
+| `DAILY_CAP_USD`, `INTAKE_COST_PER_CALL_USD` | Daily LLM spend cap (default $2) |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Database for reports and leads (server-only secret) |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email |
+| `NEXT_PUBLIC_BOOKING_URL` | Optional booking link for high-savings users |
+
+Database: run `supabase/schema.sql` and `supabase/leads.sql` in the Supabase SQL editor.
+
+**Deploy:** push to GitHub, import the repo in Vercel and add the variables above. The public site address is read from Vercel automatically.
 
 ## Decisions
-1. **Deterministic cost engine, AI only for intake:** results must be auditable and cheap; an LLM would add error and cost.
-2. **Fixed lever order:** pricing each lever on the previous state avoids double counting at the cost of order-dependent attribution.
-3. **In-memory rate limiting and spend cap:** simple and free, but approximate across serverless instances; documented limit.
-4. **Form state in localStorage:** no login needed, but state does not follow the user across devices.
-5. **Free-tier LLM provider (Groq):** zero cost for the project, but depends on free-tier limits and model availability.
+1. **Deterministic engine, AI only for intake.** Cost math must be auditable and cheap, so the LLM only turns text into form fields, and its output is schema-validated before use.
+2. **Fixed lever order.** Pricing each lever on the state left by the previous one prevents double counting, at the cost of attribution depending on the order. A test proves the lever savings add up exactly.
+3. **Official prices only, conservative choices.** Third-party price sites disagreed with official pages, so only official pages are used. DeepSeek uses peak rates, no promotional prices are included, and Groq's GPT-OSS models stand in for Llama because Llama has no public price on Groq.
+4. **Supabase through its REST API with a server-only key.** No extra dependency and row-level security with no policies, so browsers cannot read or write data directly. Reports and leads are separate tables so email never touches a public report.
+5. **Email limited by the free plan.** Until a domain is verified, Resend only delivers to the account owner. Leads are always stored and the report link is shown on screen if the email cannot be sent.
 
-Docs: ARCHITECTURE.md · TESTS.md · PROMPTS.md · GTM.md · UNIT_ECONOMICS.md · METRICS.md · LANDING_COPY.md
+## Docs
+ARCHITECTURE.md · TESTS.md · PROMPTS.md · PRICING_SOURCES.md · MODEL_TIERS.md · GTM.md · UNIT_ECONOMICS.md · METRICS.md · LANDING_COPY.md · BUILD_LOG.md · RETRO.md · CUSTOMER_CONVERSATIONS.md
