@@ -1,10 +1,11 @@
+import { siteUrl } from "../lib/siteUrl";
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 /** Sends the transactional email through Resend. Returns false (never throws) so a failed email never loses the lead. */
 export async function sendReportEmail(to: string, reportId: string, kind: "report" | "price_alert", savings: number): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const base = siteUrl();
   const link = `${base}/r/${reportId}`;
   const subject = kind === "price_alert" ? "You're on the TokenTrim price-drop list" : `Your LLM cost report: save ${usd(savings)}/month`;
   const lead = kind === "price_alert"
