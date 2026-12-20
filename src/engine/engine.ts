@@ -58,7 +58,7 @@ export function analyseLine(line: WorkloadLine, all: ModelPrice[]): LineResult {
   const cuts = [c0, c1, c2, c3, c4, c5];
   const leverSavings = Object.fromEntries(LEVER_ORDER.map((l, k) => [l, cuts[k] - cuts[k + 1]])) as Record<Lever, number>;
   const reason = target.id !== current.id
-    ? `${target.id} meets the ${line.quality} bar for ${line.task} at a lower price.`
+    ? `${target.id} meets the ${line.quality.replace("_", " ")} bar for ${line.task} at a lower price.`
     : "Current model is already the cheapest that meets your quality requirement; savings come from pricing levers.";
   return { lineId: line.id, currentMonthly: c0, optimisedMonthly: c5, targetModelId: target.id,
     routedModelId: share > 0 ? small?.id : undefined, routedShare: share, leverSavings, reason };
