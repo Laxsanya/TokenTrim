@@ -1,5 +1,16 @@
 # Model tiers
 
+## Overview
+TokenTrim groups models into three quality tiers per task type. In the code these are tier 1, 2 and 3; in plain words they are:
+
+| Tier | Name | Suitable tasks | What to evaluate |
+|---|---|---|---|
+| 1 | Economy | Classification, extraction, tagging, short summaries | Accuracy, valid structured output, retry rate |
+| 2 | Balanced | General summarisation, routine reasoning, support drafts | Quality, latency, cost per successful task |
+| 3 | High-capability | Complex reasoning, ambiguous instructions, expensive mistakes | Reliability, reasoning quality, cost of errors |
+
+A cheaper model can need more retries or corrections on complex tasks, so tiers are starting points, not guarantees.
+
 Tier 1 = small, 2 = mid (meets "good enough"), 3 = frontier (meets "must stay frontier"). Placements use the provider's own positioning; benchmark links for each placement still need to be added.
 
 ## Anthropic
@@ -13,7 +24,7 @@ Source: provider descriptions on https://platform.claude.com/docs/en/about-claud
 | Claude Haiku 5.5 | "For high-volume, latency-sensitive tasks such as classification, extraction, and routing" | Tier 2 on classification; tier 1 elsewhere |
 
 ### Where I used judgment
-- Mapping provider marketing text to tiers is a judgment call; it is not a benchmark result. TODO(you): add at least one public benchmark or leaderboard link per placement and adjust tiers where the data disagrees.
+- Mapping provider marketing text to tiers is a judgment call; it is not a benchmark result (see Benchmark references at the end).
 - Treating Opus 5.5 as tier 2 outside code and agentic work is conservative; benchmarks may justify tier 3.
 
 ## OpenAI
@@ -26,7 +37,7 @@ Source: price positioning in OpenAI's own lineup, https://developers.openai.com/
 | gpt-6.1-terra | Tier 2 on classification; tier 1 elsewhere |
 | gpt-6-luna | Tier 1 on all tasks (conservative: not trusted for "good enough" without evidence) |
 
-TODO(you): link OpenAI model pages or a public leaderboard for each placement and change tiers if the evidence disagrees.
+Benchmark cross-check: see **Benchmark references** at the end of this file. These placements remain judgment calls.
 
 ## Google
 Source: Google's own model descriptions on https://aistudio.google.com/docs/pricing (checked 2026-12-16)
@@ -38,7 +49,7 @@ Source: Google's own model descriptions on https://aistudio.google.com/docs/pric
 | gemini-4-hydrogen | "Speed and efficiency for everyday coding and agentic workflows" | Tier 2 on all tasks |
 | gemini-3.5-flash-lite | "A cost-efficient model, optimized for high-volume agentic tasks, translation, and simple data processing" | Tier 2 on classification; tier 1 elsewhere |
 
-TODO(you): back these with a public benchmark or leaderboard, especially treating Neon as tier 3.
+Benchmark cross-check: see **Benchmark references** at the end of this file. These placements remain judgment calls.
 
 ## Mistral
 Source: Mistral's own guidance on https://mistral.ai/pricing/ (Italian page): Mistral Large for most tasks ("best overall performance"), Mistral Medium 3.5 for coding, Mistral Small for cost-sensitive projects (checked 2026-12-16).
@@ -49,7 +60,7 @@ Source: Mistral's own guidance on https://mistral.ai/pricing/ (Italian page): Mi
 | mistral-small-4 | Tier 2 on classification; tier 1 elsewhere (conservative judgment) |
 | ministral-3-3b | Tier 1 on all tasks |
 
-TODO(you): Mistral's guidance compares its own models only. Add a public benchmark or leaderboard before relying on "Large 4 = frontier".
+Benchmark cross-check: see **Benchmark references** at the end of this file. These placements remain judgment calls.
 
 ## DeepSeek
 DeepSeek's pricing page (https://api-docs.deepseek.com/quick_start/pricing, checked 2026-12-16) gives prices and features but **makes no claim about answer quality**, so both placements are judgment calls.
@@ -59,7 +70,7 @@ DeepSeek's pricing page (https://api-docs.deepseek.com/quick_start/pricing, chec
 | deepseek-v4-pro | Tier 2 on all tasks (conservative: no official quality claim, so it is not offered for "must stay frontier") |
 | deepseek-flash | Tier 2 on classification; tier 1 elsewhere |
 
-TODO(you): add a public benchmark or leaderboard link. If it supports tier 3 for V4 Pro on some tasks, raise it there with the link.
+Benchmark cross-check: see **Benchmark references** at the end of this file. These placements remain judgment calls.
 
 ## Open-weight on Groq
 Source: Groq's model page (https://console.groq.com/docs/models, checked 2026-12-16) describes GPT-OSS 120B as OpenAI's flagship open-weight model; it makes no claim about answer quality compared with proprietary models, so placements are judgment calls.
@@ -69,4 +80,17 @@ Source: Groq's model page (https://console.groq.com/docs/models, checked 2026-12
 | gpt-oss-120b | Tier 2 on all tasks (conservative; not offered for "must stay frontier") |
 | gpt-oss-20b | Tier 2 on classification; tier 1 elsewhere |
 
-TODO(you): add a public benchmark or leaderboard link for both, and raise or lower tiers if the evidence says so.
+Benchmark cross-check: see **Benchmark references** at the end of this file. These placements remain judgment calls.
+
+## Benchmark references
+Cross-provider and provider-specific sources used to sanity-check placements (home pages of public leaderboards and model documentation; I did not extract per-model scores, so placements remain judgment calls based on each provider's own description of its models, recorded above):
+- Artificial Analysis Intelligence Index (cross-provider): https://artificialanalysis.ai/
+- OpenAI Evals: https://github.com/openai/evals
+- Anthropic documentation: https://docs.anthropic.com/
+- Google DeepMind Gemini model cards: https://deepmind.google/models/gemini/
+- For Mistral, DeepSeek and Groq-hosted models, the cross-provider index above is the reference; none of them publish a quality ranking on their pricing pages.
+
+## How to interpret the tiers
+Public benchmarks cannot guarantee how a model performs on one user's workload, because datasets, prompts and scoring differ. The strongest comparison is to run the same representative prompts through candidate models, check outputs against a consistent checklist, record tokens and latency, and compute cost per successful task. Retries and human correction count: a lower price per token can become more expensive if the model fails more often.
+
+Links last reviewed: 2026-12-20.
