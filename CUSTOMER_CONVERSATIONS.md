@@ -1,6 +1,6 @@
-# Customer research
+﻿# Customer research
 
-**Honest note:** I did not complete three live conversations in the time available. These are three public discussions in which people who pay for LLM APIs describe how they manage cost. I read them closely and used them to change the product. I have not spoken to these people (TODO(you): update this line if you contact any of them before submitting). Quotes are copied from the public posts.
+**Honest note:** I did not complete three live calls in the time available. One source is a thread I started myself on the OpenAI Developer Community, where a developer answered my questions in writing; I asked follow-up questions and for permission to use their answers, and had no reply at the time of writing. The other two are existing public Reddit discussions that I read closely. All three describe how people who pay for LLM APIs manage cost, and I used them to change the product. Quotes are copied from the posts and kept short.
 
 ## 1\. TokenBigKing, OpenAI Developer Community
 
@@ -13,8 +13,8 @@ They log input and output tokens per request and group them by feature, because 
 **Quotes**
 
 * "routing helped the most"
-* "I trust “cost per successful task” much more than headline pricing."
-* "Generic benchmarks alone wouldn’t convince me to switch."
+* "I trust â€œcost per successful taskâ€ much more than headline pricing."
+* "Generic benchmarks alone wouldnâ€™t convince me to switch."
 
 **Most surprising:** even someone who is happy with routing tests on their own prompts first, because a cheaper model can use more tokens or need retries, so price per token can mislead.
 
@@ -42,7 +42,7 @@ One commenter said caching helps but saves only a modest share, and that sending
 
 * **Source:** a thread comparing real running costs of small agents (link: https://www.reddit.com/r/LangChain/; date read: 20 DECEMBER)
 * **Role and stage:** solo builders and developers running agents (stage not stated)
-* **Approx. monthly LLM spend:** the thread starter said about $15–20 a month for the API, plus hosting and their own time
+* **Approx. monthly LLM spend:** the thread starter said about $15â€“20 a month for the API, plus hosting and their own time
 
 Commenters argued that the monthly total hides retries. A cheaper model that needs extra attempts can cost more per finished result than a pricier one that lands first time. One added that human review time on outputs that never broke is rarely counted. Another warned that routing to a smaller model only saves money if schema failures and retries stay flat, and said to track failure rate per step before optimising token price. One described capping tokens per run, because a retry loop or longer context can double the bill in a day.
 
