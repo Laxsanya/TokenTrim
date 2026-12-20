@@ -4,7 +4,7 @@
 
 ## 1\. TokenBigKing, OpenAI Developer Community
 
-* **Source:** answers to four questions about monitoring cost, cheaper models, frustrations and trust (link: TODO(you); date read: TODO(you))
+* **Source:** answers to four questions about monitoring cost, cheaper models, frustrations and trust (link: https://community.openai.com/t/developers-using-llm-apis-how-do-you-manage-and-reduce-api-costs/1442851; date read: 20 DECEMBER )
 * **Role and stage:** developer building on OpenAI (stage not stated)
 * **Approx. monthly LLM spend:** not stated
 
